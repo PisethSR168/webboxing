@@ -1,0 +1,4 @@
+<?php
+require_once dirname(__DIR__).'/config/bootstrap.php';
+if($_SERVER['REQUEST_METHOD']!=='POST')fail('Only POST is allowed',405);$u=authUser();$d=body();$new=(string)($d['new_password']??'');if(strlen($new)<12||strlen($new)>72)fail('New password must contain 12–72 characters',422);
+try{wbTransaction($pdo,function()use($pdo,$u,$d,$new){$q=$pdo->prepare('SELECT password FROM users WHERE id=? FOR UPDATE');$q->execute([$u->id]);wbAssert(password_verify((string)($d['current_password']??''),(string)$q->fetchColumn()),'Current password is incorrect',422);$pdo->prepare('UPDATE users SET password=? WHERE id=?')->execute([password_hash($new,PASSWORD_DEFAULT),$u->id]);$pdo->prepare('DELETE FROM api_sessions WHERE user_id=?')->execute([$u->id]);});ok(null,'Password changed. Sign in again.');}catch(Throwable $e){dbError($e);}

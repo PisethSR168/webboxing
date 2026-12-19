@@ -1,0 +1,19 @@
+{
+  "chinese_strings": 548,
+  "description_per_room_field": true,
+  "room_image_indices_match": true,
+  "description_in_room_insert": true,
+  "admin_room_form_upload": true,
+  "admin_room_form_csrf": true,
+  "admin_room_form_description": true,
+  "charts_from_database": true,
+  "charts_scope_manager": true,
+  "six_calendar_months": true,
+  "zero_fill": true,
+  "paid_receipts_only": true,
+  "usd_only": true,
+  "xml_files_parsed": 181,
+  "java_files_syntax_parsed": 71,
+  "php_runtime_tests": "Not executed; PHP unavailable. Run bash CHECK-SERVER.command on Mac.",
+  "android_build_device": "Not executed; Android SDK/device unavailable."
+}

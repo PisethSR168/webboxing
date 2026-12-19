@@ -1,0 +1,119 @@
+{
+  "schema": [
+    {
+      "table": "users",
+      "missing_columns": []
+    },
+    {
+      "table": "hotels",
+      "missing_columns": []
+    },
+    {
+      "table": "rooms",
+      "missing_columns": []
+    },
+    {
+      "table": "reservations",
+      "missing_columns": []
+    },
+    {
+      "table": "payments",
+      "missing_columns": []
+    },
+    {
+      "table": "favorites",
+      "missing_columns": []
+    },
+    {
+      "table": "notifications",
+      "missing_columns": []
+    },
+    {
+      "table": "api_sessions",
+      "missing_columns": []
+    },
+    {
+      "table": "login_limits",
+      "missing_columns": []
+    },
+    {
+      "table": "booking_requests",
+      "missing_columns": []
+    },
+    {
+      "table": "reviews",
+      "missing_columns": []
+    },
+    {
+      "table": "room_types",
+      "missing_columns": []
+    }
+  ],
+  "database_images": [
+    {
+      "table": "hotels",
+      "id": "1",
+      "room_number": null,
+      "path": "hotels/hotel_b426a53c27132e10c3e4.jpg",
+      "exists": true
+    },
+    {
+      "table": "hotels",
+      "id": "2",
+      "room_number": null,
+      "path": "hotels/hotel_8cedd4cd0b573801882f.png",
+      "exists": false
+    },
+    {
+      "table": "rooms",
+      "id": "1",
+      "room_number": "001",
+      "path": "rooms/room_9ed5cce26c5fdc37974a.jpg",
+      "exists": true
+    },
+    {
+      "table": "rooms",
+      "id": "2",
+      "room_number": "001",
+      "path": "rooms/room_bcb3dfaa87a3a06c1ebb.png",
+      "exists": false
+    },
+    {
+      "table": "rooms",
+      "id": "3",
+      "room_number": "002",
+      "path": "rooms/room_6f5015e600d7448cd2a0.png",
+      "exists": false
+    },
+    {
+      "table": "rooms",
+      "id": "4",
+      "room_number": "105",
+      "path": "rooms/room_6f5015e600d7448cd2a0.png",
+      "exists": false
+    },
+    {
+      "table": "rooms",
+      "id": "5",
+      "room_number": "104",
+      "path": "rooms/room_6f5015e600d7448cd2a0.png",
+      "exists": false
+    }
+  ],
+  "missing_unique_images": [
+    "hotels/hotel_8cedd4cd0b573801882f.png",
+    "rooms/room_6f5015e600d7448cd2a0.png",
+    "rooms/room_bcb3dfaa87a3a06c1ebb.png"
+  ],
+  "missing_android_api_routes": [],
+  "note": "Static schema/file comparison only; no PHP or database query executed.",
+  "android_checks": {
+    "xml_files": 178,
+    "java_syntax_files": 70,
+    "image_path_jvm_cases": 14,
+    "chinese_strings": 543,
+    "android_build": "not run - Android SDK unavailable",
+    "device": "not run"
+  },
+  "php_tests": "Prepared tests/media_test.php and tests/room_permissions_test.php; not executed: PHP runtime unavailable"
+}

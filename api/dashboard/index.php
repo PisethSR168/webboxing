@@ -1,0 +1,7 @@
+<?php
+require_once dirname(__DIR__).'/config/bootstrap.php';$u=(array)authUser();require_once dirname(__DIR__,2).'/lib/dashboard.php';if($_SERVER['REQUEST_METHOD']!=='GET')fail('Only GET is allowed',405);
+try{$p=[];$where='';if(!wbStaff($u)){$where=' WHERE r.user_id=?';$p[]=$u['id'];}elseif($u['role']!=='admin'){$where=' WHERE rm.hotel_id=?';$p[]=$u['hotel_id'];}
+ $q=$pdo->prepare("SELECT COUNT(*) total_bookings,COALESCE(SUM(r.status='pending'),0) pending_bookings,COALESCE(SUM(r.status='confirmed'),0) confirmed_bookings,COALESCE(SUM(r.status='checked_in'),0) checked_in,COALESCE(SUM(r.status='checked_out'),0) checked_out,COALESCE(SUM(CASE WHEN r.payment_status='paid' THEN r.total_amount ELSE 0 END),0) paid_total FROM reservations r JOIN rooms rm ON rm.id=r.room_id".$where);$q->execute($p);$stats=$q->fetch();foreach($stats as $k=>$v)$stats[$k]=$k==='paid_total'?(float)$v:(int)$v;
+ $q=$pdo->prepare('SELECT COUNT(*) FROM notifications WHERE user_id=? AND read_at IS NULL');$q->execute([$u['id']]);$stats['unread_notifications']=(int)$q->fetchColumn();$stats['role']=$u['role'];$stats['hotel_id']=$u['hotel_id'];
+ if(wbStaff($u)){$q=$pdo->prepare('SELECT COUNT(*) FROM rooms'.($u['role']==='admin'?'':' WHERE hotel_id=?'));$q->execute($u['role']==='admin'?[]:[$u['hotel_id']]);$stats['total_rooms']=(int)$q->fetchColumn();}if(wbStaff($u))$stats['charts']=wbDashboardCharts($pdo,$u);ok($stats,'Live dashboard loaded');
+}catch(Throwable $e){dbError($e);}

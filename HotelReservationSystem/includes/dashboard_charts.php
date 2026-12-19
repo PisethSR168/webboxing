@@ -1,0 +1,16 @@
+<?php
+if(!isset($charts))return;
+function wbChartBars(array $rows,string $key,string $title,bool $money=false):void {
+ $max=max(array_merge([1],array_map(static fn($r)=>(float)$r[$key],$rows)));
+ ?>
+ <article class="panel wb-chart"><h2><?=ae($title)?></h2><p>Last 6 calendar months · <?=$money?'Paid receipts in USD':'Bookings created, all statuses'?></p>
+ <div class="wb-bars" role="img" aria-label="<?=ae($title)?>">
+ <?php foreach($rows as $row):$v=(float)$row[$key];?><div class="wb-column"><span><?=$money?'$'.number_format($v,2):number_format($v)?></span><div class="wb-track"><i style="height:<?=$v>0?max(1,round($v/$max*100,2)):0?>%"></i></div><small><?=ae($row['month'])?></small></div><?php endforeach;?></div>
+ <details><summary>View chart data</summary><table><thead><tr><th>Month</th><th><?=ae($title)?></th></tr></thead><tbody><?php foreach($rows as $row):?><tr><td><?=ae($row['month'])?></td><td><?=$money?'$'.number_format((float)$row[$key],2):(int)$row[$key]?></td></tr><?php endforeach;?></tbody></table></details></article>
+ <?php
+}
+?>
+<div class="wb-chart-grid"><?php wbChartBars($charts['monthly'],'bookings','Monthly bookings');wbChartBars($charts['monthly'],'revenue','Monthly revenue',true);?>
+<article class="panel wb-chart"><h2>Room status</h2><p>Current inventory across all hotels</p><?php $roomTotal=max(1,array_sum(array_column($charts['room_status'],'total')));foreach($charts['room_status'] as $row):?><div class="wb-status-row"><span><?=ae(ucfirst($row['status']))?></span><strong><?=(int)$row['total']?></strong><div><i style="width:<?=round((int)$row['total']/$roomTotal*100,2)?>%"></i></div></div><?php endforeach;?></article></div>
+<article class="panel wb-admin-tools"><h2>Admin management · Create / View / Edit / Delete</h2><nav><?php foreach(['hotels'=>'Hotels','rooms'=>'Rooms','reservations'=>'Reservations','payments'=>'Payments','users'=>'Users','managers'=>'Managers','staff'=>'Staff'] as $path=>$name):?><a href="<?=$path?>.php"><?=ae($name)?> →</a><?php endforeach;?></nav></article>
+<style>.wb-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:22px 0}.wb-chart h2{font-size:18px;margin:0 0 8px}.wb-chart p{font-size:12px;color:var(--muted);margin-bottom:22px}.wb-bars{display:flex;gap:12px;height:215px}.wb-column{flex:1;min-width:0;text-align:center;display:flex;flex-direction:column}.wb-column>span{font-size:10px;overflow-wrap:anywhere}.wb-column small{font-size:10px;margin-top:8px}.wb-track{height:165px;display:flex;align-items:end;justify-content:center;margin-top:8px;border-bottom:1px solid #cbd5e1}.wb-track i{display:block;width:65%;border-radius:6px 6px 0 0;background:linear-gradient(#34b8a0,#096e67)}.wb-status-row{display:grid;grid-template-columns:1fr auto;gap:8px;margin:15px 0;font-size:13px}.wb-status-row>div{grid-column:1/-1;background:#e2e8f0;border-radius:8px;height:9px;overflow:hidden}.wb-status-row i{display:block;height:100%;background:#6366f1}.wb-chart details{margin-top:18px;font-size:12px}.wb-chart table{min-width:0}.wb-admin-tools{margin-bottom:22px}.wb-admin-tools nav{display:flex;flex-wrap:wrap;gap:10px}.wb-admin-tools a{padding:12px;background:#e4f1eb;color:#096e67;border-radius:10px;font-size:13px;font-weight:700}@media(max-width:800px){.wb-chart-grid{grid-template-columns:1fr}.wb-bars{gap:5px}}</style>
